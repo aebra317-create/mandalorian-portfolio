@@ -1,0 +1,15 @@
+.vercel/
+.git/
+.env
+.env.*
+node_modules/
+reports/
+backups/
+*.sql
+*.log
+!wp-content/
+!wp-content/uploads/
+!wp-content/uploads/2026/
+!wp-content/uploads/2026/12/
+!wp-content/uploads/2026/12/mandalorian-covers/
+!wp-content/uploads/2026/12/mandalorian-covers/**

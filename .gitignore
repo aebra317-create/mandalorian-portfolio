@@ -1,0 +1,17 @@
+.vercel
+.env*
+.vercel/
+.env
+.env.*
+!.env.example
+.env.local
+node_modules/
+reports/
+backups/
+*.log
+!wp-content/
+!wp-content/uploads/
+!wp-content/uploads/2026/
+!wp-content/uploads/2026/12/
+!wp-content/uploads/2026/12/mandalorian-covers/
+!wp-content/uploads/2026/12/mandalorian-covers/**
