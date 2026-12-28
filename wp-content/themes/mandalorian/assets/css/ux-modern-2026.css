@@ -1,0 +1,176 @@
+/* MANDALORIAN MODERN UX 1.2.0 — RTL editorial bookstore, matching 2:3 product-cover presentation */
+:root {
+  --md-modern-ink: #202b2a;
+  --md-modern-muted: #72766f;
+  --md-modern-green: #315b4d;
+  --md-modern-green-deep: #24463b;
+  --md-modern-gold: #b68b53;
+  --md-modern-paper: #f7f5ef;
+  --md-modern-card: #fffdf8;
+  --md-modern-line: rgba(43, 58, 49, .12);
+  --md-modern-shadow: 0 16px 38px rgba(37, 46, 39, .085);
+}
+
+html { scroll-behavior: smooth; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+body, button, input, textarea, select {
+  font-family: "Segoe UI Variable", "Segoe UI", Tahoma, Arial, sans-serif !important;
+  font-optical-sizing: auto;
+  letter-spacing: 0;
+}
+body { color: var(--md-modern-ink); background: #f7f6f1; font-size: 14px; line-height: 1.9; }
+:where(h1,h2,h3,h4,.md-brand-copy strong,.product_title,.woocommerce-loop-product__title) {
+  font-family: "Segoe UI Variable", "Segoe UI", Tahoma, Arial, sans-serif !important;
+  font-weight: 750;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+.md-brand-copy strong { font-weight: 800; letter-spacing: .025em; }
+.md-brand-copy small { color: #777b73; font-weight: 550; }
+.md-nav-list a { font-weight: 650; transition: color .2s ease, background .2s ease, transform .2s ease; }
+.md-header {
+  background: rgba(250, 249, 245, .92) !important;
+  border-bottom: 1px solid rgba(43,58,49,.10) !important;
+  box-shadow: 0 5px 22px rgba(37,46,39,.035);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+}
+.md-header-inner { gap: clamp(12px, 2vw, 24px); }
+.md-nav-list a { border-radius: 999px; }
+.md-nav-list a:hover { color: var(--md-modern-green) !important; background: rgba(49,91,77,.075); }
+.md-section { padding-block: clamp(48px, 5.5vw, 68px); }
+.md-section-heading { align-items: end; margin-bottom: clamp(20px, 2.8vw, 30px); }
+.md-section-kicker { color: #9a7445 !important; font-size: 11px !important; font-weight: 750 !important; letter-spacing: .015em; }
+.md-section-heading h2 { color: #1f302d !important; font-size: clamp(25px, 2.7vw, 34px) !important; line-height: 1.42 !important; font-weight: 800 !important; margin-block: 7px 5px !important; }
+.md-section-heading p { color: #74776f !important; font-size: 12px !important; line-height: 1.9; }
+.md-text-link { color: var(--md-modern-green) !important; font-size: 12px; font-weight: 750; }
+.md-hero { position: relative; }
+.md-hero h1 { color: #1f302d !important; font-weight: 850 !important; line-height: 1.55 !important; letter-spacing: 0 !important; }
+.md-hero h1 em { color: var(--md-modern-green) !important; }
+.md-hero-copy > p { color: #666f68 !important; font-size: 14px !important; line-height: 2.05 !important; }
+.md-button, .md-product-link, .woocommerce a.button, .woocommerce button.button, .woocommerce input.button {
+  border-radius: 12px !important;
+  font-family: "Segoe UI Variable", "Segoe UI", Tahoma, Arial, sans-serif !important;
+  font-weight: 700 !important;
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease, border-color .22s ease !important;
+}
+.md-button-primary, .woocommerce a.button.alt, .woocommerce button.button.alt, .woocommerce input.button.alt {
+  color: #fffdf7 !important;
+  background: linear-gradient(135deg, #3e705e, #294d41) !important;
+  border: 1px solid rgba(36,70,59,.18) !important;
+  box-shadow: 0 8px 18px rgba(40,78,64,.18) !important;
+}
+.md-button-outline { border: 1px solid rgba(49,91,77,.23) !important; color: var(--md-modern-green) !important; background: rgba(255,255,255,.55) !important; }
+@media (hover:hover) and (pointer:fine) {
+  .md-button:hover, .md-product-link:hover, .woocommerce a.button:hover, .woocommerce button.button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(40,65,52,.15) !important; }
+}
+.md-category-card { background: rgba(255,253,248,.88) !important; border: 1px solid var(--md-modern-line) !important; box-shadow: 0 7px 22px rgba(37,46,39,.045); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.md-category-card strong { color: #263d34 !important; font-size: 13px !important; font-weight: 750 !important; }
+.md-category-card small { color: #7a7c74 !important; font-size: 10px !important; }
+@media (hover:hover) and (pointer:fine) { .md-category-card:hover { transform: translateY(-3px); border-color: rgba(49,91,77,.28) !important; box-shadow: 0 14px 28px rgba(37,46,39,.09); } }
+
+/* Homepage featured products: fixed 2:3 book proportions, same visual treatment as the single-product gallery. */
+#md-featured { background: linear-gradient(180deg, #f8f7f2 0%, #f1f0e9 100%); border-block: 1px solid rgba(43,58,49,.055); }
+#md-featured .md-book-grid { display: grid !important; grid-template-columns: repeat(4, minmax(0,1fr)) !important; align-items: stretch; gap: clamp(15px, 1.6vw, 21px) !important; }
+#md-featured .md-book-grid > .md-product-card {
+  display: flex !important; flex-direction: column !important; min-width: 0;
+  padding: 11px !important; border-radius: 19px !important;
+  background: var(--md-modern-card) !important;
+  border: 1px solid rgba(48,67,55,.12) !important;
+  box-shadow: 0 8px 24px rgba(37,46,39,.065) !important;
+  overflow: hidden;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease !important;
+}
+#md-featured .md-book-grid > .md-product-card > a.md-product-media {
+  position: relative !important; inset: auto !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  width: 100% !important; height: clamp(238px, 24vw, 278px) !important;
+  min-height: 0 !important; max-height: none !important; flex: 0 0 auto !important;
+  box-sizing: border-box !important; padding: 10px !important; margin: 0 !important;
+  overflow: hidden !important; border-radius: 13px !important;
+  background: radial-gradient(ellipse at 50% 35%, #ffffff 0%, #f5f2e9 72%, #ecefe8 100%) !important;
+  border: 1px solid rgba(57,75,61,.075) !important;
+}
+#md-featured .md-book-grid > .md-product-card > a.md-product-media > img {
+  position: relative !important; inset: auto !important; display: block !important;
+  flex: 0 0 auto !important; width: auto !important; height: 100% !important;
+  min-width: 0 !important; min-height: 0 !important;
+  max-width: 100% !important; max-height: 100% !important;
+  aspect-ratio: 2 / 3 !important; object-fit: contain !important;
+  object-position: center center !important; padding: 0 !important; margin: 0 auto !important;
+  border: 0 !important; border-radius: 5px !important; background: transparent !important;
+  box-shadow: 0 8px 18px rgba(32,42,35,.12) !important;
+  transform: none !important; transition: transform .28s ease, filter .28s ease !important;
+}
+#md-featured .md-product-meta { margin: 10px 3px 2px !important; }
+#md-featured .md-product-category { color: #9a805d !important; font-size: 10px !important; font-weight: 650 !important; }
+#md-featured .md-product-card h3 { min-height: 2.9em; margin: 4px 3px 3px !important; font-size: 14px !important; line-height: 1.65 !important; font-weight: 800 !important; }
+#md-featured .md-product-card h3 a { color: #28483d !important; }
+#md-featured .md-product-price { margin: 3px 3px 11px !important; color: #745a3e !important; font-size: 12px !important; font-weight: 800 !important; line-height: 1.8 !important; }
+#md-featured .md-product-link { display: block; margin-top: auto !important; padding: 9px 10px !important; border: 1px solid rgba(49,91,77,.15) !important; background: #edf2eb !important; color: #2f5849 !important; font-size: 11px !important; text-align: center; }
+@media (hover:hover) and (pointer:fine) {
+  #md-featured .md-book-grid > .md-product-card:hover { transform: translateY(-5px) !important; border-color: rgba(49,91,77,.24) !important; box-shadow: 0 17px 34px rgba(37,46,39,.12) !important; }
+  #md-featured .md-book-grid > .md-product-card:hover .md-product-media > img { transform: translateY(-2px) scale(1.015) !important; }
+}
+
+/* Store/archive and related-book cards: centred 2:3 covers, consistent with the homepage and product detail. */
+.woocommerce ul.products { gap: clamp(16px,1.8vw,22px) !important; }
+.woocommerce ul.products li.product { border-radius: 19px !important; background: #fffdf8 !important; border: 1px solid rgba(48,67,55,.12) !important; box-shadow: 0 8px 24px rgba(37,46,39,.06) !important; overflow: hidden; }
+.woocommerce ul.products li.product > a.woocommerce-LoopProduct-link { align-items: stretch !important; }
+.woocommerce ul.products li.product a img,
+.woocommerce .related ul.products li.product a img {
+  position: relative !important; display: block !important; width: auto !important;
+  height: clamp(225px, 23vw, 272px) !important; max-width: 100% !important; max-height: none !important;
+  aspect-ratio: 2 / 3 !important; object-fit: contain !important; object-position: center !important;
+  padding: 9px !important; margin: 0 auto 10px !important; box-sizing: border-box !important;
+  background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f4f1e8 76%, #e9eee7 100%) !important;
+  border: 1px solid rgba(57,75,61,.07); border-radius: 13px !important;
+}
+.woocommerce ul.products li.product .woocommerce-loop-product__title { color: #28483d !important; font-family: "Segoe UI Variable", "Segoe UI", Tahoma, Arial, sans-serif !important; font-size: 14px !important; font-weight: 800 !important; line-height: 1.65 !important; }
+.woocommerce ul.products li.product .price { color: #745a3e !important; font-size: 12px !important; font-weight: 800 !important; }
+.woocommerce ul.products li.product > a.button { border-radius: 10px !important; background: #edf2eb !important; color: #2f5849 !important; border: 1px solid rgba(49,91,77,.15) !important; }
+
+/* Product detail: keep full original cover visible and give the gallery a cleaner editorial frame. */
+.woocommerce div.product { border: 1px solid rgba(48,67,55,.10); background: rgba(255,253,248,.78); box-shadow: var(--md-modern-shadow); }
+.woocommerce div.product div.images .woocommerce-product-gallery__wrapper { background: #f1f3ed !important; border: 1px solid rgba(57,75,61,.08); }
+.woocommerce div.product div.images .woocommerce-product-gallery__image img {
+  display: block !important; width: 100% !important; height: auto !important; max-width: 100% !important;
+  max-height: 560px !important; aspect-ratio: 2 / 3; object-fit: contain !important; object-position: center !important;
+  padding: 12px !important; background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f4f1e8 76%, #e9eee7 100%) !important;
+}
+.woocommerce div.product .product_title { color: #243a32 !important; font-size: clamp(23px,2.4vw,31px) !important; font-weight: 850 !important; }
+.woocommerce div.product .summary .price { color: #856440 !important; font-weight: 850 !important; }
+.woocommerce div.product .woocommerce-product-details__short-description { color: #656f67; font-size: 14px !important; line-height: 2.15 !important; }
+
+/* Keep the About page and story panel visually consistent with the refreshed shop. */
+.md-about-copy h1 { color: #243a32 !important; font-weight: 850 !important; letter-spacing: 0 !important; }
+.md-about-copy p, .md-about-value p { color: #657067 !important; }
+.md-about-value { background: rgba(255,253,248,.92) !important; border-color: rgba(48,67,55,.11) !important; }
+.md-story-art, .md-about-scene { box-shadow: 0 16px 38px rgba(37,46,39,.09) !important; }
+.md-footer { background: #202d29 !important; color: #f6f2e9 !important; }
+.md-footer a { transition: color .2s ease; }
+.md-footer a:hover { color: #dfc18d !important; }
+
+@media (max-width: 1050px) {
+  #md-featured .md-book-grid { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+  #md-featured .md-product-media { height: 258px !important; }
+}
+@media (max-width: 760px) {
+  #md-featured .md-book-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 14px 11px !important; }
+  #md-featured .md-book-grid > .md-product-card { padding: 8px !important; border-radius: 15px !important; }
+  #md-featured .md-book-grid > .md-product-card > a.md-product-media { height: 218px !important; padding: 8px !important; }
+  #md-featured .md-product-card h3 { font-size: 12.5px !important; }
+  #md-featured .md-product-price { font-size: 11px !important; }
+  #md-featured .md-product-link { font-size: 10px !important; }
+  .woocommerce ul.products { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .woocommerce ul.products li.product a img { height: 210px !important; }
+  .woocommerce div.product { padding: 12px !important; }
+}
+@media (max-width: 420px) {
+  #md-featured .md-book-grid > .md-product-card > a.md-product-media { height: 190px !important; padding: 6px !important; }
+  #md-featured .md-product-card h3 { font-size: 11.5px !important; }
+  #md-featured .md-product-link { padding: 8px 5px !important; }
+  .woocommerce ul.products li.product a img { height: 184px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
