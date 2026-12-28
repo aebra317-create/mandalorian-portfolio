@@ -8,6 +8,3 @@ updates:
       time: "04:15"
       timezone: Europe/Berlin
     open-pull-requests-limit: 5
-    labels:
-      - dependencies
-      - security
