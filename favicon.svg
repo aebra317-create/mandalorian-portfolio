@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Mandalorian M mark">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#282018"/><stop offset="1" stop-color="#705238"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9bc91"/><stop offset=".5" stop-color="#fff0cf"/><stop offset="1" stop-color="#b78b59"/></linearGradient>
+  </defs>
+  <rect x="3" y="3" width="74" height="74" rx="21" fill="url(#bg)"/>
+  <path d="M17 57V22h9l14 18 14-18h9v35h-9V36L40 53 26 36v21z" fill="url(#gold)"/>
+  <path d="M17 64h46" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</svg>
