@@ -1,7 +1,7 @@
 # MANDALORIAN — Persian Digital Bookstore
 
-**Source code:** https://github.com/aebra317-create/mandalorian-portfolio  
-**GitHub Pages URL:** https://aebra317-create.github.io/mandalorian-portfolio/
+**Live demo:** https://mandalorian-portfolio-production.up.railway.app/  
+**Source code:** https://github.com/aebra317-create/mandalorian-portfolio
 
 A responsive, right-to-left Persian digital bookstore portfolio built from a WordPress/WooCommerce static export and refined for static hosting.
 
@@ -25,7 +25,6 @@ The catalog records the source page and cover-source URL for each book in `book-
 
 ## Deployment
 
-The repository includes a GitHub Actions workflow that prepares the static export for GitHub Pages, rewrites project-subpath asset links, validates the output, and deploys it automatically on pushes to `main`.
+The live static site is deployed on Railway from the public GitHub repository's `main` branch. Railway is connected to this repository and automatically redeploys when new commits are pushed to `main`.
 
-**One-time activation required:** open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Then run the **Deploy portfolio to GitHub Pages** workflow from the Actions tab. Subsequent pushes to `main` deploy automatically.
-
+The GitHub Pages workflow is retained as a manual alternative only; it is not the active production host.
