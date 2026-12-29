@@ -22,15 +22,11 @@ SKIP_NAMES = {
     ".git", ".github", ".vercel", "_site", "node_modules",
     "reports", "backups", "__pycache__",
 }
-SKIP_FILES = {
-    ".gitignore", ".gitleaksignore", "README.md",
-    "vercel.json",
-}
+SKIP_FILES = {".gitignore", ".gitleaksignore", "README.md", "vercel.json"}
 
 
 def ignore_entries(directory: str, names: list[str]) -> set[str]:
-    ignored = {name for name in names if name in SKIP_NAMES or name in SKIP_FILES}
-    return ignored
+    return {name for name in names if name in SKIP_NAMES or name in SKIP_FILES}
 
 
 def prefix_root_path(value: str) -> str:
@@ -47,8 +43,7 @@ def rewrite_attribute(match: re.Match[str]) -> str:
 
 
 def rewrite_srcset(match: re.Match[str]) -> str:
-    quote = match.group(1)
-    value = match.group(2)
+    quote, value = match.group(1), match.group(2)
     candidates = []
     for candidate in value.split(","):
         parts = candidate.strip().split()
@@ -59,7 +54,7 @@ def rewrite_srcset(match: re.Match[str]) -> str:
 
 
 def rewrite_css_urls(text: str) -> str:
-    pattern = re.compile(r"url\\(\\s*(['\\"]?)(/[^)'\"\\s]+)\\1\\s*\\)", re.IGNORECASE)
+    pattern = re.compile(r"""url\(\s*(["']?)(/[^)'"\s]+)\1\s*\)""", re.IGNORECASE)
     return pattern.sub(
         lambda m: "url(" + m.group(1) + prefix_root_path(m.group(2)) + m.group(1) + ")",
         text,
@@ -72,29 +67,19 @@ def main() -> None:
 
     if SITE.exists():
         shutil.rmtree(SITE)
-
     shutil.copytree(ROOT, SITE, ignore=ignore_entries)
 
     attribute_pattern = re.compile(
-        r"\\b(href|src|action|poster|data-src|data-thumb|data-large_image)\\s*=\\s*"
-        r"([\"'])(/[^\\2]*?)\\2",
-        re.IGNORECASE,
-    )
-
-    # A clearer parser for attributes with quoted root-relative URLs.
-    attribute_pattern = re.compile(
-        r"""\\b(href|src|action|poster|data-src|data-thumb|data-large_image)\\s*=\\s*(["'])(/[^"']*)\\2""",
+        r"""\b(href|src|action|poster|data-src|data-thumb|data-large_image)\s*=\s*(["'])(/[^"']*)\2""",
         re.IGNORECASE,
     )
 
     for path in SITE.rglob("*"):
         if not path.is_file():
             continue
-
         suffix = path.suffix.lower()
         if suffix not in {".html", ".htm", ".css", ".xml", ".txt", ".webmanifest", ".json"}:
             continue
-
         try:
             content = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
@@ -106,7 +91,7 @@ def main() -> None:
         if suffix in {".html", ".htm"}:
             content = attribute_pattern.sub(rewrite_attribute, content)
             content = re.sub(
-                r"""\\bsrcset\\s*=\\s*(["'])(.*?)\\1""",
+                r"""\bsrcset\s*=\s*(["'])(.*?)\1""",
                 rewrite_srcset,
                 content,
                 flags=re.IGNORECASE | re.DOTALL,
@@ -114,7 +99,6 @@ def main() -> None:
             content = rewrite_css_urls(content)
         elif suffix == ".css":
             content = rewrite_css_urls(content)
-
         path.write_text(content, encoding="utf-8")
 
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
