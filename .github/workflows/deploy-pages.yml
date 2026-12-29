@@ -21,10 +21,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Configure GitHub Pages
+      - name: Read GitHub Pages configuration
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Set up Python
         uses: actions/setup-python@v6
