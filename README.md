@@ -7,6 +7,8 @@ A responsive, right-to-left Persian bookstore portfolio built with WordPress/Woo
 ## Showcase
 - 12 real Persian-language book listings across fiction, history, psychology and science.
 - Product-specific Persian cover artwork, normalized to a consistent 2:3 portrait frame.
+- Browser-persisted demo cart with add, quantity update and remove actions.
+- A clear checkout preview that never collects personal or payment details; real payment is disabled.
 - Responsive product cards, product detail galleries, category pages and search-oriented static URLs.
 - RTL Persian interface and mobile-friendly navigation.
 
